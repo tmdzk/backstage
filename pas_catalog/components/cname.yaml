@@ -6,6 +6,7 @@ metadata:
   description: DNS CNAME component
 spec:
   type: service
-  lifecycle: production      
+  lifecycle: production
   owner: group:default/platform
   system: network
+  subcomponentOf: sgz7368d

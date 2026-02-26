@@ -32,7 +32,7 @@ export function createCatalogUpsertAction(options: { config: Config }) {
 
       await fs.ensureDir(dynamicCatalogDir);
 
-      const fileName = `${entity.kind.toLowerCase()}-${entity.metadata.name}.yaml`;
+      const fileName = `${entity.metadata.name}.yaml`;
       const entityPath = path.join(dynamicCatalogDir, fileName);
 
       const serialized = yaml.stringify(entity);
