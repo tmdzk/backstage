@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: nyz5213d
+  title: test-tim
+  annotations:
+    compute/vm/id: nyz5213d
+    compute/vm/environment: prod
+spec:
+  type: vm
+  lifecycle: production
+  owner: group:default/platform
+  system: compute

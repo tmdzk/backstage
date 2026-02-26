@@ -1,0 +1,49 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: cname-automation
+  title: CNAME Automation
+  description: Create or update a CNAME that targets a VM via the private automation API
+spec:
+  owner: group:default/platform
+  type: automation
+
+  parameters:
+    - title: CNAME request
+      required: [dnsName, targetVm, ttl]
+      properties:
+        dnsName:
+          title: DNS Name
+          type: string
+          description: e.g. app.example.com
+        targetVm:
+          title: Target VM
+          type: string
+          description: VM name/identifier to point to
+        ttl:
+          title: TTL
+          type: integer
+          default: 300
+          minimum: 60
+
+
+  steps:
+    - id: trigger
+      name: Trigger CNAME automation
+      action: fetch:plain
+      input:
+        url: http://localhost:7007/api/automation/trigger/cname
+        method: POST
+        headers:
+          content-type: application/json
+        body:
+          dnsName: ${{ parameters.dnsName }}
+          targetVm: ${{ parameters.targetVm }}
+          ttl: ${{ parameters.ttl }}
+
+  output:
+    text:
+      - title: Automation Result
+        content: |
+          Triggered CNAME automation.
+          Result: ${{ steps.trigger.output.result | dump }}

@@ -1,0 +1,7 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: network
+  title: Network Family
+spec:
+  owner: group:platform

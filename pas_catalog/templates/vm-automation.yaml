@@ -1,0 +1,47 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: vm-automation
+  title: VM Automation
+  description: Provision or modify a VM via the private automation API
+spec:
+  owner: group:default/platform
+  type: automation
+
+  parameters:
+    - title: VM request
+      required: [vmName, size, environment]
+      properties:
+        vmName:
+          title: VM Name
+          type: string
+          description: Name/identifier for the VM
+        size:
+          title: Size
+          type: string
+          enum: [small, medium, large]
+        environment:
+          title: Environment
+          type: string
+          enum: [dev, staging, prod]
+
+  steps:
+    - id: trigger
+      name: Trigger VM automation
+      action: fetch:plain
+      input:
+        url: http://localhost:7007/api/automation/trigger/vm
+        method: POST
+        headers:
+          content-type: application/json
+        body:
+          vmName: ${{ parameters.vmName }}
+          size: ${{ parameters.size }}
+          environment: ${{ parameters.environment }}
+
+  output:
+    text:
+      - title: Automation Result
+        content: |
+          Triggered VM automation.
+          Result: ${{ steps.trigger.output.result | dump }}

@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ldz9208d
+  title: dasdas
+  annotations:
+    compute-vm-id: ldz9208d
+    compute-vm-environment: staging
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform
+  system: compute
+  partOf: component:default/vm

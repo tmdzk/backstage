@@ -1,0 +1,60 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: vm-create-test
+  title: Create VM (TEST - no automation)
+  description: Generates a fake vmId and registers a VM entity in the catalog
+spec:
+  owner: group:default/platform
+  type: vm
+
+  parameters:
+    - title: VM details
+      required: [vmName, environment, owner, lifecycle]
+      properties:
+        vmName:
+          title: VM Name
+          type: string
+        environment:
+          title: Environment
+          type: string
+          enum: [dev, staging, prod]
+        owner:
+          title: Owner group
+          type: string
+          default: group:default/platform
+        lifecycle:
+          title: Lifecycle
+          type: string
+          enum: [experimental, production, deprecated]
+          default: production
+
+  steps:
+    - id: gen
+      name: Generate fake vmId
+      action: compute:vm:generate-id
+
+    - id: register
+      name: Register VM in catalog
+      action: catalog:upsert
+      input:
+        entity:
+          apiVersion: backstage.io/v1alpha1
+          kind: Component
+          metadata:
+            name: ${{ steps.gen.output.vmId }}
+            title: ${{ parameters.vmName }}
+            annotations:
+              compute-vm-id: ${{ steps.gen.output.vmId }}
+              compute-vm-environment: ${{ parameters.environment }}
+          spec:
+            type: service
+            lifecycle: ${{ parameters.lifecycle }}
+            owner: ${{ parameters.owner }}
+            system: compute
+            partOf: component:default/vm
+
+  output:
+    links:
+      - title: Open VM in Catalog
+        url: /catalog/default/component/${{ steps.gen.output.vmId }}

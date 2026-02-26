@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sgz4199d
+  title: sgz4199d
+  annotations:
+    compute/vm/id: sgz4199d
+    compute/vm/environment: prod
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform
+  system: compute
+  partOf: component:default/vm

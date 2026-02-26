@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cname
+  title: CNAME
+  description: DNS CNAME component
+spec:
+  type: service
+  lifecycle: production      
+  owner: group:default/platform
+  system: network

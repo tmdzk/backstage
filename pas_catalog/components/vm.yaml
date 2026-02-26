@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: vm
+  title: VM
+  description: Virtual machine component
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform
+  system: network
+  partOf: component:default/vm

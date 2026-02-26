@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: pas-catalog
+spec:
+  type: file
+  targets:
+    - ./systems/*.yaml
+    - ./components/*.yaml
+    - ./groups/*.yaml
+    - ./templates/*.yaml
+    - ./dynamic/*.yaml
